@@ -1,0 +1,9 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grammar is valid JSON with scope source.vn
+        run: node -e "const g=JSON.parse(require('fs').readFileSync('grammars/vn.tmLanguage.json','utf8'));if(g.scopeName!=='source.vn')throw new Error('bad scopeName');console.log('ok')"
