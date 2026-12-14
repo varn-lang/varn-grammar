@@ -2,7 +2,7 @@
 
 TextMate grammar for [Varn](https://github.com/varn-lang/varn), scope `source.vn`.
 
-- `grammars/vn.tmLanguage.json`: the grammar. Mirrored from the
+- `grammars/vn.tmLanguage.json`: the grammar. Synced daily by `.github/workflows/sync.yml` from the
   [VS Code extension](https://github.com/varn-lang/vscode), which is its source of truth.
 - `samples/`: real Varn programs (Apache-2.0, from the main repository) used as highlighting fixtures.
 

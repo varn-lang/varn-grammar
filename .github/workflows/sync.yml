@@ -1,0 +1,21 @@
+name: Sync grammar
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the grammar from varn-lang/vscode
+        run: curl -fsSL https://raw.githubusercontent.com/varn-lang/vscode/main/syntaxes/vn.tmLanguage.json -o grammars/vn.tmLanguage.json
+      - name: Commit when it changed
+        run: |
+          if git diff --quiet -- grammars; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Sync grammar from varn-lang/vscode"
+          git push
